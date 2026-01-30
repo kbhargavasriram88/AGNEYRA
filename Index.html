@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Personal Finance Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1>Finance Dashboard</h1>
+    <p>Track income, expenses and savings</p>
+
+    <div class="top-controls">
+      <select id="monthSelect"></select>
+      <button id="darkToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- INPUT FORM -->
+  <form class="form-card" id="financeForm">
+
+    <input type="number" id="budgetInput" placeholder="Monthly Budget" />
+
+    <input type="date" id="dateInput" />
+    <input type="text" id="noteInput" placeholder="Note (optional)" />
+
+    <input type="number" id="incomeInput" placeholder="Enter Income" />
+
+    <select id="categoryInput">
+      <option>Rent</option>
+      <option>Food</option>
+      <option>Travel</option>
+      <option>Shopping</option>
+      <option>Other</option>
+    </select>
+
+    <input type="number" id="expenseInput" placeholder="Enter Expense" />
+
+    <!-- ADD BUTTON -->
+    <button class="add-btn" type="submit">Add</button>
+
+  </form>
+
+  <!-- EXPENSE LIST -->
+  <section class="expense-list">
+    <h3>Expenses</h3>
+    <ul id="expenseItems"></ul>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="summary">
+    <div class="card income">
+      <h3>Total Income</h3>
+      <p id="incomeAmount">₹0</p>
+    </div>
+    <div class="card expense">
+      <h3>Total Expenses</h3>
+      <p id="expenseAmount">₹0</p>
+    </div>
+    <div class="card savings">
+      <h3>Total Savings</h3>
+      <p id="savingsAmount">₹0</p>
+    </div>
+  </section>
+
+  <p id="budgetWarning" class="budget-warning"></p>
+
+  <!-- ACTIONS -->
+  <div style="text-align:center; margin-bottom:20px;">
+    <button onclick="exportCSV()">📤 Export CSV</button>
+    <button onclick="exportPDF()">📄 Export PDF</button>
+  </div>
+
+  <!-- CHARTS -->
+  <section class="charts">
+    <div class="chart-box">
+      <h3>Monthly Overview</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>Expense Distribution</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>Monthly Comparison</h3>
+      <canvas id="monthlyChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>Savings Trend</h3>
+      <canvas id="lineChart"></canvas>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+        integrity="sha512-AqCanC6YbZ1sN7x+W+vGzE5sZ0+Q+QYQvH6E+z6Gz6l5zK0s8AjtKoa6HgMHqmpYyqn1nVbWcv16O3Qe9n3kVQ=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"></script>
+
+<script src="Script.js"></script>
+</body>
+</html>
